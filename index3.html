@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic Tac Toe</title>
+</head>
+<body style="display:flex; justify-content:center; align-items:center; height:100vh; background:linear-gradient(135deg,#ff9a9e,#fad0c4); font-family:Arial, sans-serif;">
+
+  <div style="text-align:center;">
+    <h1 style="margin-bottom:15px;">Tic Tac Toe</h1>
+    <div id="board" style="display:grid; grid-template-columns:repeat(3,100px); grid-gap:5px; margin:auto;">
+      <div onclick="makeMove(this,0)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,1)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,2)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,3)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,4)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,5)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,6)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,7)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+      <div onclick="makeMove(this,8)" style="width:100px; height:100px; background:#fff; display:flex; justify-content:center; align-items:center; font-size:2.5rem; cursor:pointer; border-radius:8px;"></div>
+    </div>
+    <h2 id="status" style="margin-top:20px;">Player X's Turn</h2>
+    <button onclick="resetGame()" style="margin-top:15px; padding:10px 20px; border:none; border-radius:5px; background:#4CAF50; color:#fff; font-size:1rem; cursor:pointer;">Reset Game</button>
+  </div>
+
+  <script>
+    let board = ["","","","","","","","",""];
+    let currentPlayer = "X";
+    let gameActive = true;
+    const statusDisplay = document.getElementById("status");
+
+    const winConditions = [
+      [0,1,2],[3,4,5],[6,7,8],
+      [0,3,6],[1,4,7],[2,5,8],
+      [0,4,8],[2,4,6]
+    ];
+
+    function makeMove(cell, index) {
+      if (board[index] !== "" || !gameActive) return;
+      board[index] = currentPlayer;
+      cell.innerText = currentPlayer;
+
+      if (checkWin()) {
+        statusDisplay.innerText = `Player ${currentPlayer} Wins! 🎉`;
+        gameActive = false;
+        return;
+      }
+
+      if (!board.includes("")) {
+        statusDisplay.innerText = "It's a Draw!";
+        gameActive = false;
+        return;
+      }
+
+      currentPlayer = currentPlayer === "X" ? "O" : "X";
+      statusDisplay.innerText = `Player ${currentPlayer}'s Turn`;
+    }
+
+    function checkWin() {
+      return winConditions.some(condition => {
+        return condition.every(index => board[index] === currentPlayer);
+      });
+    }
+
+    function resetGame() {
+      board = ["","","","","","","","",""];
+      currentPlayer = "X";
+      gameActive = true;
+      document.querySelectorAll("#board div").forEach(cell => cell.innerText = "");
+      statusDisplay.innerText = "Player X's Turn";
+    }
+  </script>
+</body>
+</html>
